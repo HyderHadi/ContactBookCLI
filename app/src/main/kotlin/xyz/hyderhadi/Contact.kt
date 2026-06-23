@@ -11,7 +11,7 @@ data class Contact(
 class Repository {
 
     private val _contacts: MutableList<Contact> = mutableListOf()
-    val readContact = _contacts
+    val readContact: List<Contact> = _contacts
 
     private var _id = _contacts.size
 
