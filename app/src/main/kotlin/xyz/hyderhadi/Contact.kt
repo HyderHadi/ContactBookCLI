@@ -11,7 +11,8 @@ data class Contact(
 class Repository {
 
     private val _contacts: MutableList<Contact> = mutableListOf()
-    val readContact: List<Contact> = _contacts
+
+    fun readContacts(): List<Contact> = _contacts.toList()
 
     private var _id = _contacts.size
 
@@ -31,13 +32,16 @@ class Repository {
         return searchResult
     }
 
-    fun removeContact(index: Int) {
+    fun removeContact(index: Int): Boolean {
 
         val tmpID = index - 1
         val matchedContact: Contact? = _contacts.find { it.id == tmpID }
 
         if (matchedContact != null) {
             _contacts.remove(matchedContact)
+            _id--
+            return true
         }
+        return false
     }
 }

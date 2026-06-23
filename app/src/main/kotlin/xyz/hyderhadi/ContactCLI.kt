@@ -1,31 +1,41 @@
 package xyz.hyderhadi
 
-enum class UiOperations(val opcode: Int?) {
-    EXIT(0)
-}
 
-
-class ContactCLI(val contactsData: Repository) {
-
-    private var _opCodes: Int? = null
-
-    fun setOpCode(operations: UiOperations) {
-        _opCodes = operations.opcode
-    }
-
-    fun readOpCode() = _opCodes
+class ContactCLI(val viewModel: ViewModel) {
 
 
     fun viewAllContacts() {
-        contactsData.readContact.forEach {
+        viewModel.readListContacts.forEach {
             println("${it.id + 1}. ${it.name} - ${it.phoneNum}")
         }
     }
 
-    fun checkExistSignal(opcode: Int?): Int? {
-        if (opcode == UiOperations.EXIT.opcode) {
-            return UiOperations.EXIT.opcode
-        }
-        return null
+    fun message(message: String) {
+        print(message)
     }
+
+    fun opCodeInput(): Int? {
+        val opcode = readln().toIntOrNull()
+        if (opcode == null) {
+            message("Invalid input")
+            return null
+        }
+        return opcode
+    }
+
+    fun stringInput(): String {
+        val input = readln()
+        return input
+    }
+
+    fun intInput(): Int {
+        val input = readln().toIntOrNull()
+        if (input == null) {
+            println("Incorrect Intger Format")
+            return -1
+        }
+        val transformedInput: Int = input
+        return transformedInput
+    }
+
 }
