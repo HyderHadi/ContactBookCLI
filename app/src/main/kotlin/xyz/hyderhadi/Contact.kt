@@ -21,4 +21,23 @@ class Repository {
     ) {
         _contacts.add(Contact(_id++, name, phoneNum))
     }
+
+    fun searchContact(query: String): List<Contact> {
+
+        val searchResult = _contacts.filter {
+            it.name.contains(query, ignoreCase = true)
+        }
+
+        return searchResult
+    }
+
+    fun removeContact(index: Int) {
+
+        val tmpID = index - 1
+        val matchedContact: Contact? = _contacts.find { it.id == tmpID }
+
+        if (matchedContact != null) {
+            _contacts.remove(matchedContact)
+        }
+    }
 }
