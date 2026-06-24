@@ -1,5 +1,5 @@
 package xyz.hyderhadi
 
 object BuildInfo {
-    const val VERSION = "v0.4.0"
+    const val VERSION = "v0.5.0"
 }
