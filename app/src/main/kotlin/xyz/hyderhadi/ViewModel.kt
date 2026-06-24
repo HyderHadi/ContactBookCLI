@@ -8,12 +8,3 @@ enum class UiOperations(val opcode: Int?) {
     REMOVE(3),
     SEARCH(4)
 }
-
-
-class ViewModel(contacts: Repository) {
-
-    private var _opCodes: Int? = null
-
-    val readListContacts = contacts.readContacts().toList()
-
-}

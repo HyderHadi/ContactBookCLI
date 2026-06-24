@@ -1,12 +1,11 @@
 package xyz.hyderhadi
 
+class ContactCLI(val repository: Repository) {
 
-class ContactCLI(val viewModel: ViewModel) {
 
-
-    fun viewAllContacts() {
-        viewModel.readListContacts.forEach {
-            println("${it.id + 1}. ${it.name} - ${it.phoneNum}")
+    fun viewContacts() {
+        repository.readContacts().forEach {
+            println("${it.id + 1}. ${it.name} ${it.phoneNum}")
         }
     }
 
@@ -16,10 +15,12 @@ class ContactCLI(val viewModel: ViewModel) {
 
     fun opCodeInput(): Int? {
         val opcode = readln().toIntOrNull()
+
         if (opcode == null) {
-            message("Invalid input")
+            message("Invalid input\n")
             return null
         }
+
         return opcode
     }
 
@@ -30,12 +31,13 @@ class ContactCLI(val viewModel: ViewModel) {
 
     fun intInput(): Int {
         val input = readln().toIntOrNull()
+
         if (input == null) {
             println("Incorrect Intger Format")
             return -1
         }
+
         val transformedInput: Int = input
         return transformedInput
     }
-
 }
