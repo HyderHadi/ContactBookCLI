@@ -5,7 +5,7 @@ class ContactCLI(val repository: Repository) {
 
     fun viewContacts() {
         repository.readContacts().forEach {
-            println("${it.id + 1}. ${it.name} ${it.phoneNum}")
+            println("id: ${it.id}. ${it.name} ${it.phoneNum}")
         }
     }
 
@@ -29,15 +29,15 @@ class ContactCLI(val repository: Repository) {
         return input
     }
 
-    fun intInput(): Int {
-        val input = readln().toIntOrNull()
+    fun intInput(): Long {
+        val input = readln().toLongOrNull()
 
         if (input == null) {
             println("Incorrect Intger Format")
             return -1
         }
 
-        val transformedInput: Int = input
+        val transformedInput: Long = input
         return transformedInput
     }
 }

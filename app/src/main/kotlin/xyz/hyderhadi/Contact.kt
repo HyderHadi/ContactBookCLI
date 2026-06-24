@@ -2,9 +2,9 @@ package xyz.hyderhadi
 
 
 data class Contact(
-    val id: Int,
+    val id: Long,
     val name: String,
-    var phoneNum: Int
+    var phoneNum: Long
 )
 
 
@@ -14,11 +14,11 @@ class Repository {
 
     fun readContacts(): List<Contact> = _contacts.toList()
 
-    private var _id = _contacts.size
+    private var _id = _contacts.size.toLong()
 
     fun addContact(
         name: String,
-        phoneNum: Int
+        phoneNum: Long
     ) {
         _contacts.add(Contact(_id++, name, phoneNum))
     }
@@ -32,14 +32,13 @@ class Repository {
         return searchResult
     }
 
-    fun removeContact(index: Int): Boolean {
+    fun removeContact(index: Long): Boolean {
 
-        val tmpID = index - 1
-        val matchedContact: Contact? = _contacts.find { it.id == tmpID }
+
+        val matchedContact: Contact? = _contacts.find { it.id == index }
 
         if (matchedContact != null) {
             _contacts.remove(matchedContact)
-            _id--
             return true
         }
         return false
